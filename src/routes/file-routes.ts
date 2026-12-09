@@ -9,6 +9,7 @@ import { MAX_FILE_SIZE } from "../lib/constants.js";
 import { HttpError } from "../lib/http-error.js";
 import type { Node } from "../models/node.js";
 import { idSchema, optionalIdSchema, nameSchema } from "../lib/schemas.js";
+import { previewContentType } from "../lib/preview.js";
 
 export function fileRoutes(files: FileService) {
     const router = Router();
@@ -67,12 +68,23 @@ async function sendFile(files: FileService, req: Request, res: Response, sendTyp
     const start = range?.start ?? 0;
     const end = range?.end ?? node.size - 1;
 
+    let contentType = node.mime_type ?? "application/octet-stream";
+    let disposition = sendType;
+
+    if (sendType === "inline") {
+        const safeType = previewContentType(contentType);
+        if (safeType) {
+            contentType = safeType;
+        } else {
+            disposition = "attachment";
+        }
+    }
+
     res.status(range ? 206 : 200).set({
-        "Content-Type": node.mime_type ?? "application/octet-stream",
+        "Content-Type": contentType,
         "Content-Length": String(end - start + 1),
         "Accept-Ranges": "bytes",
-        "Content-Disposition": `${sendType}; filename*=UTF-8''${encodeURIComponent(node.name)}`,
-        "Content-Security-Policy": "sandbox", // someone could upload an html file with a script in it, and opening the preview would execute it, so tell browser to sandbox
+        "Content-Disposition": `${disposition}; filename*=UTF-8''${encodeURIComponent(node.name)}`,
         "X-Content-Type-Options": "nosniff",
     });
     if (range) {
