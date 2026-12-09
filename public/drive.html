@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>drive / comp335-final</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>comp335 drive</h1>
+        <span id="user-email"></span>
+        <span id="storage"></span>
+        <button id="logout">Log out</button>
+    </header>
+
+    <nav id="breadcrumbs"></nav>
+
+    <section id="actions">
+        <form id="upload-form">
+            <input type="file" name="file" required>
+            <button type="submit">Upload</button>
+        </form>
+        <form id="folder-form">
+            <input name="name" placeholder="New folder name" required>
+            <button type="submit">Create folder</button>
+        </form>
+        <button id="paste-button" hidden></button>
+        <button id="zip-button" hidden>Download Current Directory</button>
+    </section>
+
+    <p id="error"></p>
+
+    <table id="files">
+        <thead>
+            <tr><th>Name</th><th>Size</th><th>Modified At</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <section id="shared-with-me" hidden>
+        <h2>Shared with me</h2>
+        <table>
+            <thead>
+                <tr><th>Name</th><th>Owner</th><th>Permission</th></tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </section>
+
+    <section id="share-panel" hidden>
+        <h2>Sharing: <span id="share-name"></span></h2>
+        <ul id="share-list"></ul>
+        <form id="share-form">
+            <input name="email" type="email" placeholder="Email" required>
+            <select name="permission">
+                <option value="view">Can view</option>
+                <option value="edit">Can edit</option>
+            </select>
+            <button type="submit">Share</button>
+        </form>
+        <button id="share-close">Close</button>
+    </section>
+
+    <script src="/js/drive.js"></script>
+</body>
+</html>

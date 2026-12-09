@@ -1,0 +1,79 @@
+# comp335-final
+
+A file hosting website, similar to Google Drive or Dropbox
+
+Users can create an account, upload and download files, organize them into folders, preview files
+in the browser, and share files and folders with other users.
+
+## Team
+| Name | Responsibility |
+|---|---|
+| Hunter | Back-end |
+| Marcus | Front-end |
+
+## Tech Stack
+- **Node.js + TypeScript**
+- **Express**
+- **PostgreSQL**
+
+## Dependencies
+| Dependency Name | What I used it for |
+|---|---|
+| `express` | web server |
+| `pg` | postgres client |
+| `express-session` | login sessions |
+| `connect-pg-simple` | stores sessions in postgres so they survive server restarts |
+| `bcryptjs` | hashing |
+| `zod` | easy request body validation |
+| `busboy` | parses file uploads as a stream, so files aren't fully loaded into memory on the server |
+| `archiver` | streams folders as `.zip` downloads |
+|---|---|
+| `typescript` | the typescript language |
+| `tsx` | runs typescript directly & auto-restarts on edits |
+| `@types/*` | typescript type defs for other dependencies |
+
+## Setup
+1. Install **Node.js** and **PostgreSQL** (latest versions)
+2. Create the database: ``createdb -U postgres <dbname>`` (you can change dbname in .env)
+3. Copy ``.env.example`` to `.env` and fill it in like the following:
+    ```
+    DATABASE_URL=postgres://postgres:YOUR_PASSWORD@localhost:5432/DB_NAME
+    SESSION_SECRET=any-really-long-string
+    ```
+4. Setup the environment:
+    ```bash
+    npm install # installs dependencies
+    npm run db:reset # resets the database (also creates any missing tables)
+    ```
+5. Start it: ``npm run dev``
+
+## Backend
+The backend is an express server written in typescript with postgres. I split the backend into
+the following layers: routes which validate incoming requests and send responses, services which
+hold the actual application logic and permission checks, and sql classes which are used to talk
+directly to the database. Each layer calls the one below it: route -> service -> sql. 
+
+Users log in with sessions stored in postgres, and passwords are hashed via bcrypt. Files and 
+folders are stored together in a single "nodes" table in postgres, where each node points to 
+its parent folder, so the whole file system is a tree. Sharing a folder, shares everything 
+inside of it.
+
+Uploads and downloads are streamed, so a file is never fully loaded into the server's memory. Each
+upload runs inside of a database transaction, so if anything fails during upload (like file 
+too large, over quota, duplicate name, or some other upload failure) nothing is saved to the 
+database. Downloads also support HTTP Range requests, which send only the part of the file that
+is asked for which lets video and audio previews seek in a certain part of the video/audio without
+downloading the entire file.
+
+File contents aren't stored within their node. When files are uploaded, they are split into 1 
+megabyte chunks, and each chunk is stored in the "chunks" table in postgres keyed by the chunk's
+SHA-256 hash. The "file_chunks" table stores which chunks actually make up a file, and in which order.
+
+Before a chunk is stored, its hash is checked against existing chunks, and if an identical chunk
+already exists, the data isn't stored again, and the already existing chunk's ref_count (how many 
+files reference it) is incremented. So if users upload the same file, or similar files with chunks 
+that align together, the data is only stored once. When a file is deleted, the chunk's ref_count is
+decremented, and once a chunk's ref_count hits zero, the chunk is removed from the database.
+
+## Frontend
+todo after backend
