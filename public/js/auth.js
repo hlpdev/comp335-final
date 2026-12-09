@@ -8,7 +8,7 @@ fetch("/api/auth/me").then(res => {
 document.getElementById("login-form").addEventListener("submit", async e => {
     e.preventDefault();
 
-    const result = await fetch("/api/auth/login", {
+    const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(Object.fromEntries(new FormData(e.target))),
