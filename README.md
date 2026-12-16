@@ -85,11 +85,24 @@ that align together, the data is only stored once. When a file is deleted, the c
 decremented, and once a chunk's ref_count hits zero, the chunk is removed from the database.
 
 ## Frontend (Marcus)
-``todo``
+The frontend webpages have a simpler dark theme design asthetic. Individual CSS files are used for each HTML 
+page to make clear distinctions on what code effects which elements. Using bootstrap grids the "log in" and 
+"Create an account" options on the front page will adjust with the webpage display size. 
+Maintainging their uniformity whether the screen is large or small. Slight variations among fonts is 
+also used between the headers, input fields, and buttons.
+
+Once you create an account or log into an exising one you are brought to the drive storage page. 
+It follows the same dark theme as the front page, maintaing a look of uniformity. Bootstrap grids are heavily 
+utilized here to keep the webpage looking clean and adaptable with a variaty of screen sizes. The file upload 
+and folder creation options are put together occupying one half of the top row. While you're account name, 
+"log out" button, and used storage ammount sit opposite of it on the left half of the row. A small gap below 
+it provides an unobtrusive and clear location where you can see your current directory. Error warnings will 
+also display here. Below this gap is the next row containg a table for all your file information and options. 
+Divided by a border is the next row containing files shared with you, and options for sharing files with other users. 
 
 ## AI Usage
 - I used AI help plan out the project's feature set and figure out the order in which I should build the project.
 - I used AI to help with using postgres, and writing sql against types and wanted functionality.
 - I used AI (alongwith online documentation) to give me reference code for the more complicated components of the project 
   (streaming uploads, range requests, and zip file streaming)
-- I used AI to help write temporary front-end files to test my backend routes (which are present until the front-end is rewritten by Marcus)
+- ~~I used AI to help write temporary front-end files to test my backend routes (which are present until the front-end is rewritten by Marcus)~~ I, Marcus, have taken care of this now. The frontend has been remade without the help of AI.

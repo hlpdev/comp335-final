@@ -22,3 +22,8 @@ button {
     position: relative;
     text-align: center;
 }
+
+#error {
+    text-align: center;
+    color: #E53935;
+}

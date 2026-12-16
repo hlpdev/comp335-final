@@ -57,11 +57,13 @@ body {
 }
 
 #breadcrumbs {
+    padding-top: 10px;
     text-align: center;
 }
 
 #error {
     text-align: center;
+    color: #E53935;
 }
 
 /* sizing adjustment for thumbnail images I didn't get to complete yet */
