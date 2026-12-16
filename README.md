@@ -1,5 +1,7 @@
 # comp335-final
 
+### [link to render website](https://hunter-marcus-comp335-final-web.onrender.com/)
+
 A file hosting website, similar to Google Drive or Dropbox
 
 Users can create an account, upload and download files, organize them into folders, preview files
@@ -84,3 +86,10 @@ decremented, and once a chunk's ref_count hits zero, the chunk is removed from t
 
 ## Frontend (Marcus)
 ``todo``
+
+## AI Usage
+- I used AI help plan out the project's feature set and figure out the order in which I should build the project.
+- I used AI to help with using postgres, and writing sql against types and wanted functionality.
+- I used AI (alongwith online documentation) to give me reference code for the more complicated components of the project 
+  (streaming uploads, range requests, and zip file streaming)
+- I used AI to help write temporary front-end files to test my backend routes (which are present until the front-end is rewritten by Marcus)
