@@ -1,0 +1,99 @@
+header {
+    margin-top: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+body {
+    color: #cfd8dc;
+    background-color: #13191b;
+}
+
+#logout {
+    color: #ffffff;
+    font-family: Copperplate, "Lucida Console", sans-serif;
+    background-color: #AE3734;
+    border-style: inset;
+    border-color: #E53935;
+    border-width: 1px;
+    position: relative;
+}
+
+.row {
+    position: relative;
+    text-align: center;
+}
+
+#panel {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    background-color: #1d252c;
+}
+
+#filePanel {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    background-color: #1d252c;
+}
+
+#shareOptions {
+    background-color: #1d252c;
+    border-top: dashed;
+    border-color: #7495A1;
+    border-width: 2px;
+}
+
+#shared-with-me {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    border-right: solid;
+    border-color: #7495A1;
+    border-width: 2px;
+}
+
+#share-panel {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+#breadcrumbs {
+    text-align: center;
+}
+
+#error {
+    text-align: center;
+}
+
+/* sizing adjustment for thumbnail images I didn't get to complete yet */
+/* rules for phones */
+@media only screen and (max-width:720px) {
+    .tablet {
+        display: none;
+    }
+
+    .desktop {
+        display: none;
+    }
+}
+
+/* CSS rules for tablets */
+@media only screen and (min-width:721px) and (max-width:960px) {
+    .desktop {
+        display: none;
+    }
+
+    .phone {
+        display: none;
+    }
+}
+
+/* CSS rules for desktops */
+@media only screen and (min-width:961px) {
+    .tablet {
+        display: none;
+    }
+
+    .phone {
+        display: none;
+    }
+}

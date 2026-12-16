@@ -1,67 +1,94 @@
 <!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>drive / comp335-final</title>
-    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="./css/drive.css">
 </head>
+
 <body>
     <header>
-        <h1>comp335 drive</h1>
-        <span id="user-email"></span>
-        <span id="storage"></span>
-        <button id="logout">Log out</button>
+        <h1 id="pageTitle">COMP 335 Drive</h1>
     </header>
 
-    <nav id="breadcrumbs"></nav>
+    <div class="container-fluid">
 
-    <section id="actions">
-        <form id="upload-form">
-            <input type="file" name="file" required>
-            <button type="submit">Upload</button>
-        </form>
-        <form id="folder-form">
-            <input name="name" placeholder="New folder name" required>
-            <button type="submit">Create folder</button>
-        </form>
-        <button id="paste-button" hidden></button>
-        <button id="zip-button" hidden>Download Current Directory</button>
-    </section>
+        <div class="row" id="panel">
+            <div class="col-lg" id="actions">
+                <form id="upload-form">
+                    <input type="file" name="file" required>
+                    <button type="submit">Upload</button>
+                </form>
+                <form id="folder-form">
+                    <input name="name" placeholder="New folder name"
+                        required>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <button type="submit">Create folder</button>
+                </form>
+                <button id="paste-button" hidden></button>
+                <button id="zip-button" hidden>Download Current Directory</button>
+            </div>
+            <div class="col-lg">
+                <span id="user-email"></span>
+                <button id="logout">Log out</button><br>
+                <span id="storage"></span>
+            </div>
+        </div>
 
-    <p id="error"></p>
+        <nav id="breadcrumbs"></nav>
 
-    <table id="files">
-        <thead>
-            <tr><th>Name</th><th>Size</th><th>Modified At</th><th>Actions</th></tr>
-        </thead>
-        <tbody></tbody>
-    </table>
+        <p id="error"></p>
 
-    <section id="shared-with-me" hidden>
-        <h2>Shared with me</h2>
-        <table>
-            <thead>
-                <tr><th>Name</th><th>Owner</th><th>Permission</th></tr>
-            </thead>
-            <tbody></tbody>
-        </table>
-    </section>
+        <div class="row" id="filePanel">
+            <table class="table table-dark" id="files" id="fileTable">
+                <thead>
+                    <tr>
+                        <th scope="col" class="col-sm-5">Name</th>
+                        <th scope="col" class="col-sm-1">Size</th>
+                        <th scope="col" class="col-sm-2">Modified At</th>
+                        <th scope="col" class="col-sm-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
 
-    <section id="share-panel" hidden>
-        <h2>Sharing: <span id="share-name"></span></h2>
-        <ul id="share-list"></ul>
-        <form id="share-form">
-            <input name="email" type="email" placeholder="Email" required>
-            <select name="permission">
-                <option value="view">Can view</option>
-                <option value="edit">Can edit</option>
-            </select>
-            <button type="submit">Share</button>
-        </form>
-        <button id="share-close">Close</button>
-    </section>
+        <div class="row" id="shareOptions">
+
+            <div class="col-lg-6" id="shared-with-me">
+                <h2>Shared with me</h2>
+                <table class="table table-dark">
+                    <thead>
+                        <tr>
+                            <th scope="col">Name</th>
+                            <th scope="col">Owner</th>
+                            <th scope="col">Permission</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="col-lg-6" id="share-panel">
+                <h2>Sharing: <span id="share-name"></span></h2>
+                <ul id="share-list"></ul>
+                <form id="share-form">
+                    <input name="email" type="email" placeholder="Email" required>
+                    <select name="permission">
+                        <option value="view">Can view</option>
+                        <option value="edit">Can edit</option>
+                    </select>
+                    <button type="submit">Share</button>
+                </form>
+                <button id="share-close">Close</button>
+            </div>
+
+        </div>
+    </div>
 
     <script src="/js/drive.js"></script>
 </body>
+
 </html>
