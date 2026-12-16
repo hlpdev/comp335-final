@@ -30,7 +30,7 @@ async function api(method, url, body) {
 }
 
 function formatSize(bytes) {
-    const units = [ "B", "KB", "MB", "GB" ];
+    const units = ["B", "KB", "MB", "GB"];
     let i = 0;
     while (bytes >= 1024 && i < units.length - 1) {
         bytes /= 1024;
@@ -56,7 +56,7 @@ function link(text, href, newTab = false) {
     if (newTab) {
         a.target = "_blank";
     }
-    
+
     return a;
 }
 
@@ -128,6 +128,17 @@ function nodeLink(node) {
         : link(node.name, `/api/files/${node.id}/preview`, true);
 }
 
+function thumbNail(node) {
+    if (node.type === "folder") {
+        return "Folder"
+    } else {
+        const thumbNailFile = document.createElement("img");
+        thumbNailFile.src = link(node.name, `/api/files/${node.id}/preview`, true);
+        thumbNailFile.width = 200;
+        return thumbNailFile;
+    }
+}
+
 function fileRow(node) {
     const actions = td(
         node.type === "file"
@@ -149,6 +160,7 @@ function fileRow(node) {
 
     const tr = el("tr");
     tr.append(
+        td(thumbNail(node)),
         td(nodeLink(node)),
         el("td", node.type === "file" ? formatSize(node.size) : ""),
         el("td", new Date(node.updated_at).toLocaleString()),
@@ -194,7 +206,7 @@ $("paste-button").addEventListener("click", async () => {
 $("upload-form").addEventListener("submit", async e => {
     e.preventDefault();
 
-    const url = "/api/files/upload" + (folderId? `?parentId=${folderId}` : "");
+    const url = "/api/files/upload" + (folderId ? `?parentId=${folderId}` : "");
     await api("POST", url, new FormData(e.target));
     e.target.reset();
 
